@@ -12,4 +12,9 @@ git clone --bare git@github.com:icanalesm/dotfiles.git $HOME/.config/dotfiles
 dotf checkout
 ```
 
-The last command above might fail with a message stating that some files would be overwritten by `checkout`. It that is the case, either back up or remove the files and execute `dotf checkout` again.
+The last command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
+
+Optionally, configure the repository to not show the status of files that have not explicitly been tracked
+```
+dotf config --local status.showUntrackedFiles no
+```
