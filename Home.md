@@ -35,3 +35,13 @@ git clone git@github.com:tinted-theming/tinted-shell.git $HOME/.config/shell/tin
 git clone git@github.com:tinted-theming/tinted-tmux.git $HOME/.config/tmux/tinted-tmux
 git clone git@github.com:tinted-theming/base16-vim.git $HOME/.config/vim/bundle/base16-vim
 ```
+
+# Configuration
+
+## macOS
+
+On older versions of macOS (e.g., Catalina), the native version of `ncurses` is old and does not work well with `TERM=tmux-256color` (see [here](https://github.com/tmux/tmux/issues/2262)). Fix this with the following (see [this](https://github.com/tmux/tmux/issues/2262#issuecomment-819569654)):
+```
+infocmp -x tmux-256color | sed -e 's/pairs#0x10000/pairs#0x1000/' -e 's/pairs#65536/pairs#32768/' > tmux-256color.src
+/usr/bin/tic -x tmux-256color.src
+```
