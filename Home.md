@@ -6,20 +6,30 @@ We use a Git bare repository in `$HOME/.config/dotfiles`. Then, we use an alias 
 
 # Install dotfiles
 
+## Linux
+
 ```
 alias dotf='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
 git clone --bare git@github.com:icanalesm/dotfiles.git $HOME/.config/dotfiles
 dotf checkout
-```
-
-The last command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
-
-Optionally, configure the repository to not show the status of files that have not explicitly been tracked
-```
 dotf config --local status.showUntrackedFiles no
 ```
 
-## Vim plugins
+The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
+
+## macOS
+
+```
+alias dotf='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
+git clone --bare git@github.com:icanalesm/dotfiles.git $HOME/.config/dotfiles
+dotf symbolic-ref HEAD refs/heads/macos
+dotf checkout
+dotf config --local status.showUntrackedFiles no
+```
+
+The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
+
+# Vim plugins
 
 ```
 mkdir $HOME/.config/vim/bundle
@@ -28,15 +38,15 @@ git clone git@github.com:SirVer/ultisnips.git $HOME/.config/vim/bundle/ultisnips
 git clone git@github.com:lervag/vimtex.git $HOME/.config/vim/bundle/vimtex
 ```
 
-## Color themes
+# Color themes
 
 ```
-git clone git@github.com:tinted-theming/tinted-shell.git $HOME/.config/shell/tinted-shell
+git clone git@github.com:chriskempson/base16-vim.git $HOME/.config/vim/bundle/base16-vim
+git clone git@github.com:chriskempson/base16-shell.git $HOME/.config/shell/base16-shell
 git clone git@github.com:tinted-theming/tinted-tmux.git $HOME/.config/tmux/tinted-tmux
-git clone git@github.com:tinted-theming/base16-vim.git $HOME/.config/vim/bundle/base16-vim
 ```
 
-# Configuration
+# Special configuration
 
 ## macOS
 
