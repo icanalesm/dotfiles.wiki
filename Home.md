@@ -29,6 +29,11 @@ dotf config --local status.showUntrackedFiles no
 
 The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
 
+To update to the newest version, execute
+```
+dotf pull origin macos
+```
+
 # Vim plugins
 
 ```
