@@ -4,9 +4,9 @@ Dotfiles setup using a Git bare repository following the technique [here](https:
 
 We use a Git bare repository in `$HOME/.config/dotfiles`. Then, we use an alias `dotf` to interact with the Git bare repository.
 
-# Install dotfiles
+# Dotfiles on Linux
 
-## Linux
+## Installation
 
 ```
 alias dotf='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
@@ -23,7 +23,20 @@ mkdir -p "$HOME/.local/share"
 mkdir -p "$HOME/.local/state"
 ```
 
-## macOS
+## Keeping dotfiles up to date
+
+The [`master`](https://github.com/icanalesm/dotfiles) branch corresponds to the Linux version. Thus, to push changes, make the commit(s) and then execute
+```
+dotf push origin master
+```
+To update to the newest version, execute
+```
+dotf pull origin master
+```
+
+# Dotfiles on macOS
+
+## Installation
 
 ```
 alias dotf='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
@@ -40,7 +53,26 @@ mkdir -p "$HOME/.local/share"
 mkdir -p "$HOME/.local/state"
 ```
 
-# Setup
+## Keeping dotfiles up to date
+
+The [`macos`](https://github.com/icanalesm/dotfiles/tree/macos) branch corresponds to the macOS version. Thus, to push changes, make the commit(s) and then execute
+```
+dotf push origin macos
+```
+To update to the newest version, execute
+```
+dotf pull origin macos
+```
+
+## Special configuration
+
+On older versions of macOS (e.g., Catalina), the native version of `ncurses` is old and does not work well with `TERM=tmux-256color` (see [here](https://github.com/tmux/tmux/issues/2262)). Fix this with the following (see [this](https://github.com/tmux/tmux/issues/2262#issuecomment-819569654)):
+```
+infocmp -x tmux-256color | sed -e 's/pairs#0x10000/pairs#0x1000/' -e 's/pairs#65536/pairs#32768/' > tmux-256color.src
+/usr/bin/tic -x tmux-256color.src
+```
+
+# Add dependencies
 
 ## Vim plugins
 
@@ -57,38 +89,4 @@ git clone git@github.com:lervag/vimtex.git $HOME/.config/vim/bundle/vimtex
 git clone git@github.com:chriskempson/base16-vim.git $HOME/.config/vim/bundle/base16-vim
 git clone git@github.com:chriskempson/base16-shell.git $HOME/.config/shell/base16-shell
 git clone git@github.com:tinted-theming/tinted-tmux.git $HOME/.config/tmux/tinted-tmux
-```
-
-# Keeping dotfiles up to date
-
-## Linux
-
-The [`master`](https://github.com/icanalesm/dotfiles) branch corresponds to the Linux version. Thus, to push changes, make the commit(s) and then execute
-```
-dotf push origin master
-```
-To update to the newest version, execute
-```
-dotf pull origin master
-```
-
-## macOS
-
-The [`macos`](https://github.com/icanalesm/dotfiles/tree/macos) branch corresponds to the macOS version. Thus, to push changes, make the commit(s) and then execute
-```
-dotf push origin macos
-```
-To update to the newest version, execute
-```
-dotf pull origin macos
-```
-
-# Special configuration
-
-## macOS
-
-On older versions of macOS (e.g., Catalina), the native version of `ncurses` is old and does not work well with `TERM=tmux-256color` (see [here](https://github.com/tmux/tmux/issues/2262)). Fix this with the following (see [this](https://github.com/tmux/tmux/issues/2262#issuecomment-819569654)):
-```
-infocmp -x tmux-256color | sed -e 's/pairs#0x10000/pairs#0x1000/' -e 's/pairs#65536/pairs#32768/' > tmux-256color.src
-/usr/bin/tic -x tmux-256color.src
 ```
