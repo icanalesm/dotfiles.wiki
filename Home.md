@@ -10,31 +10,39 @@ We use a Git bare repository in `$HOME/.config/dotfiles`. Then, we use an alias 
 
 ```
 alias dotf='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
-git clone --bare git@github.com:icanalesm/dotfiles.git $HOME/.config/dotfiles
+git clone --bare git@github.com:icanalesm/dotfiles.git "$HOME/.config/dotfiles"
 dotf checkout
 dotf config --local status.showUntrackedFiles no
 ```
 
-The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
+The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again. Then, create the required directories:
+
+```
+mkdir -p "$HOME/.cache"
+mkdir -p "$HOME/.local/share"
+mkdir -p "$HOME/.local/state"
+```
 
 ## macOS
 
 ```
 alias dotf='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
-git clone --bare git@github.com:icanalesm/dotfiles.git $HOME/.config/dotfiles
+git clone --bare git@github.com:icanalesm/dotfiles.git "$HOME/.config/dotfiles"
 dotf symbolic-ref HEAD refs/heads/macos
 dotf checkout
 dotf config --local status.showUntrackedFiles no
 ```
 
-The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again.
+The `dotf checkout` command above might fail with a message stating that some files would be overwritten by `checkout`. If that is the case, either back up or remove the files and execute `dotf checkout` again. Then, create the required directories:
 
-To update to the newest version, execute
 ```
-dotf pull origin macos
+mkdir -p "$HOME/.local/share"
+mkdir -p "$HOME/.local/state"
 ```
 
-# Vim plugins
+# Setup
+
+## Vim plugins
 
 ```
 mkdir $HOME/.config/vim/bundle
@@ -43,12 +51,36 @@ git clone git@github.com:SirVer/ultisnips.git $HOME/.config/vim/bundle/ultisnips
 git clone git@github.com:lervag/vimtex.git $HOME/.config/vim/bundle/vimtex
 ```
 
-# Color themes
+## Color themes
 
 ```
 git clone git@github.com:chriskempson/base16-vim.git $HOME/.config/vim/bundle/base16-vim
 git clone git@github.com:chriskempson/base16-shell.git $HOME/.config/shell/base16-shell
 git clone git@github.com:tinted-theming/tinted-tmux.git $HOME/.config/tmux/tinted-tmux
+```
+
+# Keeping dotfiles up to date
+
+## Linux
+
+The [`master`](https://github.com/icanalesm/dotfiles) branch corresponds to the Linux version. Thus, to push changes, make the commit(s) and then execute
+```
+dotf push origin master
+```
+To update to the newest version, execute
+```
+dotf pull origin master
+```
+
+## macOS
+
+The [`macos`](https://github.com/icanalesm/dotfiles/tree/macos) branch corresponds to the macOS version. Thus, to push changes, make the commit(s) and then execute
+```
+dotf push origin macos
+```
+To update to the newest version, execute
+```
+dotf pull origin macos
 ```
 
 # Special configuration
