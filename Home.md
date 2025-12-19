@@ -79,14 +79,15 @@ infocmp -x tmux-256color | sed -e 's/pairs#0x10000/pairs#0x1000/' -e 's/pairs#65
 ```
 mkdir $HOME/.config/vim/bundle
 git clone git@github.com:tpope/vim-pathogen.git $HOME/.config/vim/bundle/vim-pathogen
+git clone git@github.com:yegappan/lsp.git $HOME/.config/vim/bundle/lsp
 git clone git@github.com:SirVer/ultisnips.git $HOME/.config/vim/bundle/ultisnips
 git clone git@github.com:lervag/vimtex.git $HOME/.config/vim/bundle/vimtex
 ```
 
-## Color themes
+## Colour themes
 
 ```
-git clone git@github.com:chriskempson/base16-vim.git $HOME/.config/vim/bundle/base16-vim
-git clone git@github.com:chriskempson/base16-shell.git $HOME/.config/shell/base16-shell
+git clone git@github.com:tinted-theming/tinted-shell.git $HOME/.config/shell/tinted-shell
 git clone git@github.com:tinted-theming/tinted-tmux.git $HOME/.config/tmux/tinted-tmux
+git clone git@github.com:tinted-theming/tinted-vim.git $HOME/.config/vim/bundle/tinted-vim
 ```
