@@ -89,5 +89,4 @@ git clone git@github.com:lervag/vimtex.git $HOME/.config/vim/bundle/vimtex
 ```
 git clone git@github.com:tinted-theming/tinted-shell.git $HOME/.config/shell/tinted-shell
 git clone git@github.com:tinted-theming/tinted-tmux.git $HOME/.config/tmux/tinted-tmux
-git clone git@github.com:tinted-theming/tinted-vim.git $HOME/.config/vim/bundle/tinted-vim
 ```
